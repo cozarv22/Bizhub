@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: ai-business-backend
+    env: node
+    repo: https://github.com/cozarv22/ai-business-app
+    branch: main
+    buildCommand: npm install
+    startCommand: node src/app.js
+    envVars:
+      - key: DATABASE_URL
+        value: postgres://YOUR_SUPABASE_USER:YOUR_SUPABASE_PASSWORD@YOUR_SUPABASE_HOST:5432/YOUR_SUPABASE_DB
+      - key: JWT_SECRET
+        value: supersecret_render_123
+      - key: OPENAI_API_KEY
+        value: sk-REPLACE_WITH_YOUR_KEY
+      - key: STRIPE_SECRET_KEY
+        value: sk_test_REPLACE_WITH_YOUR_KEY
+      - key: FRONTEND_ORIGIN
+        value: https://ai-business-frontend.vercel.app
+    autoDeploy: true
